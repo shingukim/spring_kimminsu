@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>업무 관리 시스템</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>WorkBoard</h2>
+    <button class="menu active" data-filter="전체">전체 업무</button>
+    <button class="menu" data-filter="진행">진행 중</button>
+    <button class="menu" data-filter="완료">완료</button>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <h1>업무 관리 대시보드</h1>
+      <span id="today"></span>
+    </header>
+
+    <section class="cards">
+      <div class="card"><p>전체 업무</p><strong id="countAll">0</strong></div>
+      <div class="card blue"><p>진행 중</p><strong id="countDoing">0</strong></div>
+      <div class="card green"><p>완료</p><strong id="countDone">0</strong></div>
+      <div class="card red"><p>기한 지남</p><strong id="countLate">0</strong></div>
+    </section>
+
+    <div class="row">
+      <section class="panel">
+        <p>완료율 <b id="rateText">0%</b></p>
+        <div class="bar"><div id="rateBar"></div></div>
+      </section>
+
+      <section class="panel">
+        <p>담당자 현황 조회</p>
+        <form id="reportForm" class="search-form">
+          <input id="ownerName" type="text" placeholder="담당자 이름 (예: 김철수)">
+          <button type="submit" class="btn primary">조회</button>
+        </form>
+        <p id="reportResult" class="result">이름을 입력하고 [조회]를 눌러 보세요.</p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="search" type="text" placeholder="업무명 또는 담당자 검색">
+        <button id="openBtn" class="btn primary">+ 새 업무</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>번호</th><th>업무명</th><th>담당자</th><th>마감일</th>
+            <th>우선순위</th><th>상태</th><th>관리</th>
+          </tr>
+        </thead>
+        <tbody id="taskList"></tbody>
+      </table>
+      <p id="empty" class="empty">표시할 업무가 없습니다.</p>
+    </section>
+
+    <section class="panel">
+      <p><b>서버와 주고받은 내용</b></p>
+      <pre id="log" class="log"></pre>
+    </section>
+  </main>
+
+  <div id="modal" class="modal">
+    <form id="taskForm" class="dialog">
+      <h3>새 업무 등록</h3>
+      <label>업무명 <input id="title" type="text" maxlength="30"></label>
+      <label>담당자 <input id="owner" type="text" maxlength="10"></label>
+      <label>마감일 <input id="due" type="date"></label>
+      <label>우선순위
+        <select id="priority">
+          <option>높음</option><option selected>보통</option><option>낮음</option>
+        </select>
+      </label>
+      <p id="error" class="error"></p>
+      <div class="actions">
+        <button type="button" id="closeBtn" class="btn">취소</button>
+        <button type="submit" class="btn primary">저장</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

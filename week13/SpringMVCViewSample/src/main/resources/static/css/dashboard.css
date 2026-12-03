@@ -1,0 +1,102 @@
+/* ① 전체 기본 설정 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  display: flex;
+  min-height: 100vh;
+  font-family: "맑은 고딕", sans-serif;
+  background: #f2f4f8;
+  color: #1f2937;
+}
+
+/* ② 왼쪽 메뉴 */
+.sidebar { width: 200px; background: #1e2761; color: white; padding: 24px 12px; }
+.sidebar h2 { margin: 0 8px 24px; }
+.menu {
+  display: block; width: 100%; padding: 12px; margin-bottom: 6px;
+  border: 0; border-radius: 8px; background: transparent;
+  color: #cadcfc; text-align: left; font-size: 15px; cursor: pointer;
+}
+.menu:hover { background: #2b367a; }
+.menu.active { background: #3d5afe; color: white; font-weight: bold; }
+
+/* ③ 오른쪽 내용 영역 */
+.content { flex: 1; padding: 28px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; }
+.topbar h1 { font-size: 24px; }
+
+/* ④ 숫자 카드 4장 */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
+.card {
+  background: white; border-radius: 12px; padding: 18px;
+  border-top: 5px solid #1e2761; box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+.card strong { font-size: 32px; }
+.card.blue  { border-top-color: #3d5afe; }
+.card.green { border-top-color: #0f7b45; }
+.card.red   { border-top-color: #d32f2f; }
+
+/* ⑤ 흰색 상자와 완료율 막대 */
+.panel {
+  background: white; border-radius: 12px; padding: 18px; margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+.bar { height: 12px; margin-top: 8px; background: #e5e7eb; border-radius: 6px; overflow: hidden; }
+#rateBar { height: 100%; width: 0; background: #0f7b45; transition: width .4s; }
+
+/* ⑥ 검색창 · 버튼 · 표 */
+.toolbar { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+input, select { padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+.toolbar input { width: 280px; }
+.btn {
+  padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 8px;
+  background: white; cursor: pointer;
+}
+.btn.primary { background: #3d5afe; border-color: #3d5afe; color: white; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 11px 8px; border-bottom: 1px solid #e5e7eb; text-align: left; font-size: 14px; }
+th { background: #f8fafc; }
+tr.done td:nth-child(2) { text-decoration: line-through; color: #94a3b8; }
+.empty { display: none; padding: 24px; text-align: center; color: #94a3b8; }
+
+/* ⑦ 색깔 이름표 */
+.badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+.높음 { background: #fde8e8; color: #b91c1c; }
+.보통 { background: #fff4dc; color: #92600a; }
+.낮음 { background: #e8f5ec; color: #0f7b45; }
+.진행 { background: #e4eaff; color: #2438b8; }
+.완료 { background: #e8f5ec; color: #0f7b45; }
+
+/* ⑧ 등록 창(모달)과 알림(토스트) */
+.modal {
+  display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, .45);
+  align-items: center; justify-content: center;
+}
+.modal.show { display: flex; }
+.dialog { width: 340px; background: white; border-radius: 14px; padding: 24px; }
+.dialog label { display: block; margin-top: 12px; font-size: 13px; }
+.dialog input, .dialog select { display: block; width: 100%; margin-top: 4px; }
+.error { min-height: 20px; margin-top: 8px; color: #d32f2f; font-size: 13px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.toast {
+  position: fixed; right: 24px; bottom: 24px; padding: 12px 18px; border-radius: 8px;
+  background: #111827; color: white; opacity: 0; transition: opacity .3s; pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+/* ⑨ 조회 상자와 서버 기록 상자 */
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.search-form { display: flex; gap: 8px; margin-top: 8px; }
+.search-form input { flex: 1; }
+.result { margin-top: 8px; font-size: 14px; color: #2438b8; font-weight: bold; }
+.result.fail { color: #d32f2f; }
+.log {
+  margin-top: 8px; padding: 12px; border-radius: 8px; background: #111827; color: #a7f3d0;
+  font-family: Consolas, monospace; font-size: 13px; white-space: pre-wrap; word-break: break-all;
+}
+
+/* ⑩ 화면이 좁을 때 */
+@media (max-width: 800px) {
+  .sidebar { display: none; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .row { grid-template-columns: 1fr; }
+}
